@@ -42,17 +42,17 @@ export function Uploader({ name, folder, label, pdf, max = 6 }: { name: string; 
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-4">
         {items.map((f) => (
           <div key={f.path} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {f.preview ? <img src={f.preview} alt={f.name} className="h-20 w-20 rounded-md object-cover" /> : <span className="grid h-20 w-20 place-items-center rounded-md bg-paper text-sm">PDF</span>}
-            <button type="button" aria-label={`เอา ${f.name} ออก`} className="absolute -right-2 -top-2 h-7 w-7 cursor-pointer rounded-full border border-line bg-white leading-none" onClick={() => setItems((x) => x.filter((y) => y !== f))}>×</button>
+            <button type="button" aria-label={`เอา ${f.name} ออก`} className="absolute -right-3 -top-3 h-9 w-9 cursor-pointer rounded-full border border-line bg-white leading-none" onClick={() => setItems((x) => x.filter((y) => y !== f))}>×</button>
             <input type="hidden" name={name} value={`${f.path}|${f.name}`} />
           </div>
         ))}
         {items.length < max && (
-          <label className="btn relative">
+          <label className="btn relative has-focus-visible:outline-2 has-focus-visible:outline-accent">
             {busy ? "กำลังอัปโหลด…" : label}
             <input type="file" className="absolute inset-0 cursor-pointer opacity-0" accept={pdf ? "image/*,application/pdf" : "image/*"} multiple disabled={busy}
               onChange={(e) => { if (e.target.files?.length) add(e.target.files); e.target.value = ""; }} />

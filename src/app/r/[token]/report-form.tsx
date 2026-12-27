@@ -20,7 +20,7 @@ export function ReportForm({ token }: { token: string }) {
         <legend className="mb-2 font-medium">อาการที่พบ <span className="text-bad">*</span></legend>
         <div className="grid grid-cols-2 gap-2">
           {Object.entries(SYMPTOMS).map(([v, l]) => (
-            <label key={v} className="flex min-h-12 cursor-pointer items-center gap-2 rounded-md border border-[#b8c5d3] px-3 py-2 leading-tight has-checked:border-accent has-checked:bg-accent-soft">
+            <label key={v} className="flex min-h-12 cursor-pointer items-center gap-2 rounded-md border border-[#7f90a3] px-3 py-2 leading-tight has-checked:border-accent has-checked:bg-accent-soft">
               <input type="radio" name="symptom" value={v} required className="h-4 w-4 shrink-0 accent-accent" />{l}
             </label>
           ))}
